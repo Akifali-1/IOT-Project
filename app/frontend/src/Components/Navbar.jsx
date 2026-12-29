@@ -46,6 +46,7 @@ const Navbar = () => {
     localStorage.removeItem('username');
     localStorage.removeItem('email');
     localStorage.removeItem('token');
+    localStorage.removeItem('avatar');
     setUsername('');
     setEmail('');
     navigate('/');

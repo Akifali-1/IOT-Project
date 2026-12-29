@@ -1,0 +1,36 @@
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+!env.example
+*.pem
+*.key
+*.p12
+
+# Local editor history
+.history/
+
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+
+# Logs & OS files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+.DS_Store
+
+# Editor settings
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.local

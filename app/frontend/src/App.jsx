@@ -27,8 +27,6 @@ function AppContent({ darkMode, setDarkMode, isAuthenticated, setIsAuthenticated
     return (
         <>
 
-
-
             {/* Only show Navbar if the current path is not in the hideNavbarPaths */}
             {showNavbar && <Navbar />}
             {showNavbar && <div className=" w-screen lg:hidden">
@@ -44,16 +42,16 @@ function AppContent({ darkMode, setDarkMode, isAuthenticated, setIsAuthenticated
                 />
                 <Route
                     path="/signup"
-                    element={<Signup setIsAuthenticated={setIsAuthenticated} />}
+                    element={<Signup setIsAuthenticated={setIsAuthenticated} setUsername={setUsername} />}
                 />
                 <Route path="/dashboard" element={<Dashboard />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/guest_login" element={<Guest_Login />} />
                 <Route path="/help" element={<Help />} />
                 <Route path="/guest" element={<Guest />} />
-                <Route path="/bill" element={<BillPage />} />
+                <Route path="/bill" element={<BillPage darkMode={darkMode} />} />
                 <Route path="/control" element={<Left />} />
-                <Route path="/settings" element={<SettingsPage />} />
+                <Route path="/settings" element={<SettingsPage darkMode={darkMode} setDarkMode={setDarkMode} />} />
 
             </Routes>
         </>
@@ -64,8 +62,7 @@ function App() {
 
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [username, setUsername] = useState('');
-
-
+    const [darkMode, setDarkMode] = useState(() => localStorage.getItem('darkMode') === 'true');
 
     useEffect(() => {
         const token = localStorage.getItem('token');
@@ -74,10 +71,16 @@ function App() {
         }
     }, []);
 
+    useEffect(() => {
+        localStorage.setItem('darkMode', darkMode);
+        document.documentElement.classList.toggle('dark', darkMode);
+    }, [darkMode]);
+
     return (
         <Router>
             <AppContent
-
+                darkMode={darkMode}
+                setDarkMode={setDarkMode}
                 isAuthenticated={isAuthenticated}
                 setIsAuthenticated={setIsAuthenticated}
                 setUsername={setUsername}

@@ -40,7 +40,8 @@ export default defineConfig({
     postcss: './postcss.config.js' // ✅ This is correct
   },
   server: {
-    port: 8080,
+    port: 3080,
+    strictPort: true,
     historyApiFallback: true       // ✅ This must be outside of css
   }
 })

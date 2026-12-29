@@ -6,7 +6,7 @@
 
 
 }
-form{
+.section form{
     max-width:600px;
     width: 100%;
     height: 650px;
@@ -18,12 +18,12 @@ form{
     margin: 25px;
 
 }
-form h2{
+.section form h2{
     font-size: 30px;
     text-align: center;
 
 }
-form .inputbox{
+.section form .inputbox{
     margin-top: 20px;
 }
 .inputbox .field{
@@ -46,7 +46,7 @@ form .inputbox{
    height: 200px;
    
 }
-form button{
+.section form button{
     width: 100%;
     height: 55px;
     background: #2a50af;
@@ -59,7 +59,7 @@ form button{
     font-weight: 500;
     margin-top: 25px;
 }
-form button:hover{
+.section form button:hover{
     background: #624ec6;
 }
 .box2{

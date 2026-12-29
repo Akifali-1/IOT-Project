@@ -3,16 +3,18 @@ import './BillPage.css';
 import { CiDollar } from "react-icons/ci";
 import { SlEnergy } from "react-icons/sl";
 import { RiBillLine } from "react-icons/ri";
+import { MdDeleteOutline } from "react-icons/md";
+import { FaCheckCircle } from "react-icons/fa";
 
-const BillPage = () => {
-    const [totalUsage, setTotalUsage] = useState(0); // Default to 0
-    const [bill, setBill] = useState(0); // Default to 0
+const BillPage = ({ darkMode }) => {
+    const [totalUsage, setTotalUsage] = useState(0);
+    const [bill, setBill] = useState(0);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
     const [successMessage, setSuccessMessage] = useState('');
-    const [dataFetched, setDataFetched] = useState(false); // Track if data has been fetched
+    const [dataFetched, setDataFetched] = useState(false);
 
-    const ratePerHour = 5; // Rate per hour in your currency
+    const ratePerHour = 5;
 
     const fetchUsageData = async () => {
         setLoading(true);
@@ -30,12 +32,12 @@ const BillPage = () => {
 
             const data = await response.json();
 
-            const usage = parseFloat(data.totalDuration) || 0; // Adjust key based on backend
+            const usage = parseFloat(data.totalDuration) || 0;
             const calculatedBill = usage * ratePerHour;
 
-            setTotalUsage(usage.toFixed(2)); // Display with 2 decimal places
-            setBill(calculatedBill.toFixed(2)); // Display with 2 decimal places
-            setDataFetched(true); // Mark data as fetched
+            setTotalUsage(usage.toFixed(2));
+            setBill(calculatedBill.toFixed(2));
+            setDataFetched(true);
         } catch (err) {
             console.error('Fetch Error:', err.message);
             setError('An error occurred while fetching the usage data.');
@@ -60,10 +62,12 @@ const BillPage = () => {
                 return;
             }
 
-            setTotalUsage(0); // Reset to 0
-            setBill(0); // Reset to 0
+            setTotalUsage(0);
+            setBill(0);
             setSuccessMessage('All usage data cleared successfully.');
-            setDataFetched(false); // Hide the Clear button
+            setDataFetched(false);
+            
+            setTimeout(() => setSuccessMessage(''), 3000);
         } catch (err) {
             console.error('Clear Error:', err.message);
             setError('An error occurred while clearing the usage data.');
@@ -73,45 +77,107 @@ const BillPage = () => {
     };
 
     return (
-        <div className="bill-page dark:bg-[#081229] bg-white">
-            <div className='heading'>
-                <h1 className="dark:text-white">Electricity Usage & Bill Calculator</h1>
-                {successMessage && <p className="success dark:text-green-400">{successMessage}</p>} {/* Success message below the heading */}
-            </div>
-            <div className="form">
-                <button onClick={fetchUsageData} disabled={loading} className="dark:bg-[#1b1e38] dark:hover:bg-[#2a2d4d]">
-                    <div className="button-content">
-                        <CiDollar className="dollar-icon dark:text-white" />
-                        {loading ? 'Calculating...' : 'Calculate Total Bill'}
-                    </div>
-                </button>
-            </div>
-
-            {error && <p className="error dark:text-red-400">{error}</p>}
-
-            <div className="result-container">
-                <div className="billcontainer">
-                    <div className="usagediv dark:bg-[#1b1e38] dark:border-gray-600">
-                        <div className="heading-container">
-                            <SlEnergy className='energy-icon dark:text-blue-400' />
-                            <p className="heading dark:text-white">Total Usage</p>
-                        </div>
-                        <p className="value dark:text-white">{totalUsage} hours</p>
-                    </div>
-                    <div className="Electricitydiv dark:bg-[#1b1e38] dark:border-gray-600">
-                        <div className="heading-container">
-                            <RiBillLine className='bill-icon dark:text-blue-400' />
-                            <p className="heading dark:text-white">Total Electricity Bill</p>
-                        </div>
-                        <p className="value dark:text-white">₹{bill}</p>
+        <div className={`bill-page dark:bg-[#081229] bg-gray-50 min-h-screen`}>
+            <div className="bill-content-wrapper">
+                {/* Header Section */}
+                <div className="bill-header">
+                    <div className="header-card">
+                        <h1 className="bill-title text-white">
+                            <span className="title-icon">⚡</span>
+                            Electricity Usage & Bill Calculator
+                        </h1>
+                        <p className="bill-subtitle text-blue-100">
+                            Track your energy consumption and manage costs efficiently
+                        </p>
                     </div>
                 </div>
 
-                {dataFetched && ( // Conditionally render the Clear button
-                    <button onClick={clearUsageData} disabled={loading} className="clear-btn dark:bg-red-700 dark:hover:bg-red-800">
-                        {loading ? 'Clearing...' : 'Clear Data'}
+                {/* Action Button */}
+                <div className="action-section">
+                    <button
+                        onClick={fetchUsageData}
+                        disabled={loading}
+                        className={`calculate-btn ${darkMode ? 'dark-btn' : 'light-btn'} ${loading ? 'loading' : ''}`}
+                    >
+                        <div className="btn-content">
+                            {loading ? (
+                                <>
+                                    <div className="spinner"></div>
+                                    <span>Calculating...</span>
+                                </>
+                            ) : (
+                                <>
+                                    <CiDollar className="btn-icon" />
+                                    <span>Calculate Total Bill</span>
+                                </>
+                            )}
+                        </div>
                     </button>
+                </div>
+
+                {/* Messages */}
+                {successMessage && (
+                    <div className={`success-message ${darkMode ? 'dark-success' : 'light-success'}`}>
+                        <FaCheckCircle className="success-icon" />
+                        <span>{successMessage}</span>
+                    </div>
                 )}
+
+                {error && (
+                    <div className={`error-message ${darkMode ? 'dark-error' : 'light-error'}`}>
+                        <span>⚠️</span>
+                        <span>{error}</span>
+                    </div>
+                )}
+
+                {/* Stats Cards */}
+                <div className="stats-container">
+                    <div className={`stat-card usage-card ${darkMode ? 'dark-card' : 'light-card'}`}>
+                        <div className="card-icon-wrapper usage-icon">
+                            <SlEnergy className="card-icon" />
+                        </div>
+                        <div className="card-content">
+                            <p className={`card-label ${darkMode ? 'dark-label' : 'light-label'}`}>Total Usage</p>
+                            <p className={`card-value ${darkMode ? 'dark-value' : 'light-value'}`}>
+                                {totalUsage} <span className="unit">hours</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div className={`stat-card bill-card ${darkMode ? 'dark-card' : 'light-card'}`}>
+                        <div className="card-icon-wrapper bill-icon">
+                            <RiBillLine className="card-icon" />
+                        </div>
+                        <div className="card-content">
+                            <p className={`card-label ${darkMode ? 'dark-label' : 'light-label'}`}>Total Electricity Bill</p>
+                            <p className={`card-value bill-value ${darkMode ? 'dark-value' : 'light-value'}`}>
+                                ₹{bill}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Clear Button */}
+                {dataFetched && (
+                    <div className="clear-section">
+                        <button
+                            onClick={clearUsageData}
+                            disabled={loading}
+                            className={`clear-btn ${darkMode ? 'dark-clear' : 'light-clear'} ${loading ? 'loading' : ''}`}
+                        >
+                            <MdDeleteOutline className="clear-icon" />
+                            <span>{loading ? 'Clearing...' : 'Clear All Data'}</span>
+                        </button>
+                    </div>
+                )}
+
+                {/* Info Section */}
+                <div className={`info-section ${darkMode ? 'dark-info' : 'light-info'}`}>
+                    <p className="info-text">
+                        <span className="info-icon">ℹ️</span>
+                        Rate: ₹{ratePerHour} per hour | Data updates in real-time
+                    </p>
+                </div>
             </div>
         </div>
     );

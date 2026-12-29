@@ -55,6 +55,8 @@ const allowedOrigins = [
     'https://iot-project-frontend-git-master.vercel.app',
     'https://iot-project-frontend-xmov.onrender.com',
     'http://localhost:3000',
+    'http://localhost:3080',
+    'http://127.0.0.1:3080',
     'http://localhost:5173',
     process.env.FRONTEND_URL // Allow environment variable for frontend URL
 ].filter(Boolean); // Remove any undefined values
@@ -95,7 +97,7 @@ app.get('/api/test/db', async (req, res) => {
 
         // Test both databases
         const userConnection = mongoose.connection.readyState;
-        const deviceConnection = DeviceUsage.db.db.admin().ping();
+        await DeviceUsage.db.db.admin().ping();
 
         res.json({
             status: 'success',
@@ -116,8 +118,8 @@ app.get('/api/test/db', async (req, res) => {
 app.get('/api/test/websocket', (req, res) => {
     res.json({
         status: 'success',
-        message: 'WebSocket server is running on port 5001',
-        websocketUrl: 'ws://localhost:5001'
+        message: `WebSocket server is running on port ${PORT}`,
+        websocketUrl: `ws://localhost:${PORT}`
     });
 });
 

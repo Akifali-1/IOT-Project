@@ -2,16 +2,16 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import { ToastContainer, toast } from 'react-toastify';
+import GoogleAuthButton from './GoogleAuthButton.jsx';
 import 'react-toastify/dist/ReactToastify.css';
 
 
-const Signup = () => {
+const Signup = ({ setIsAuthenticated, setUsername }) => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     password: '',
   });
-  const [error, setError] = useState(''); // Error state
   const navigate = useNavigate();
 
   // Handle input field changes
@@ -20,7 +20,6 @@ const Signup = () => {
       ...formData,
       [e.target.name]: e.target.value,
     });
-    setError(''); // Clear error on typing
   };
   const handleHomeClick = () => {
     navigate('/'); // Redirect to the home page ("/")
@@ -39,7 +38,10 @@ const Signup = () => {
       // Save data in local storage
       localStorage.setItem('token', data.token);
       localStorage.setItem('username', formData.name);
-      localStorage.setItem('email', formData.email);
+      localStorage.setItem('email', formData.email.trim().toLowerCase());
+
+      setIsAuthenticated?.(true);
+      setUsername?.(formData.name);
 
       toast.success('Signed up successfully!');
 
@@ -50,8 +52,6 @@ const Signup = () => {
     } catch (error) {
       const errorMessage =
         error.response?.data?.msg || 'Error signing up. Please try again.';
-      setError(errorMessage); // Set error message
-
       toast.error(errorMessage);
     }
   };
@@ -136,6 +136,11 @@ const Signup = () => {
               Sign Up
             </button>
           </form>
+          <GoogleAuthButton
+            setIsAuthenticated={setIsAuthenticated}
+            setUsername={setUsername}
+            text="signup_with"
+          />
         </div>
       </div>
     </div>

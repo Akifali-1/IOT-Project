@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import './LoginSignup.css';
+import GoogleAuthButton from './GoogleAuthButton.jsx';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
@@ -113,6 +114,11 @@ const Login = ({ setUsername, setIsAuthenticated }) => {
                             Login
                         </button>
                     </form>
+                    <GoogleAuthButton
+                        setIsAuthenticated={setIsAuthenticated}
+                        setUsername={setUsername}
+                        text="signin_with"
+                    />
                 </div>
             </div>
         </div>
