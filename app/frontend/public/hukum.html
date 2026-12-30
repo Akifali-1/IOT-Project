@@ -10,14 +10,68 @@
 <style>
 :root{--cream:#F2E9DA;--ink:#120E0C;--amber:#FFAE45}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--ink);color:var(--cream);font:400 17px/1.55 'Bricolage Grotesque',system-ui,sans-serif;overflow-x:hidden;transition:background-color .7s}
+body{background:var(--ink);color:var(--cream);font:400 17px/1.55 'Bricolage Grotesque',system-ui,sans-serif;overflow-x:hidden;transition:none}
 h1,h2,h3{font-weight:800;line-height:.95;letter-spacing:-.025em}
 em{font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:0}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-</head>
+<style>
+:root{--amber:#ffb665}
+body #word{inset:0;font-size:0;background:radial-gradient(ellipse 47% 50% at 71% 49%,#87472480,transparent),radial-gradient(ellipse 29% 5% at 70% 84%,#0009,transparent)}
+body header{padding:18px 5vw;background:linear-gradient(#120e0cef,transparent);color:var(--cream)}
+body header b{display:flex;align-items:center;gap:10px;letter-spacing:-.05em;font-size:28px}
+header b svg,#hero em,.kicker{color:var(--amber)}
+body header nav a{border:none;opacity:1;font-size:14px;padding:9px 15px}
+body header nav a:hover,.scroll:hover{color:var(--amber)}
+body header nav a:last-child{background:var(--cream);color:var(--ink);font-weight:700}
+body #hero{position:relative;align-items:center;padding:105px 5vw 84px}
+#hero .copy{width:min(38vw,475px)}
+.kicker,.scroll{font:600 11px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.15em}
+.kicker:before{content:"";display:inline-block;width:30px;height:1px;background:currentColor;vertical-align:middle;margin-right:12px}
+body #hero h1{font-size:min(8.7vw,14vh,148px);letter-spacing:-.065em;line-height:.91;margin:20px 0}
+#hero em{letter-spacing:-.04em}
+.intro{color:#d3c3b5;font-size:clamp(15px,1.22vw,19px)}
+#hero .console{background:none;border:none;padding:0}
+#hero .say{padding:8px;border:1px solid #ffdfbc42;background:#ffebd409;border-radius:40px;box-shadow:0 12px 36px #0003}
+.say:focus-within{outline:1px solid var(--amber)}
+body #cmd{font:inherit;padding-left:6px;outline:none}
+body #mic,.send{display:grid;place-items:center;width:44px;height:44px;border:none;border-radius:50%}
+body #mic[hidden]{display:none}
+.send{background:#ffffff12}
+.send:hover{background:#ffffff28}
+body .chips{margin-top:16px}
+body .chips button{display:flex;align-items:center;gap:7px;padding:0 14px;font-size:14px;border-color:#fff3}
+body .chips button:hover{border-color:currentColor}
+body .chips button[aria-pressed=true]{background:var(--amber);border-color:transparent}
+#hero #reply{font-size:13px;color:#e3ceb9}
+#reply:before{content:"";display:inline-block;background:var(--amber);width:6px;height:6px;border-radius:50%;margin:0 9px 2px 0}
+.scroll{position:absolute;bottom:4vh;color:#d3c3b5;text-decoration:none}
+body .pin,body .full{padding-inline:5vw}
+body .pin li{font-size:clamp(17px,2.6vh,24px)}
+body #packet{border-radius:12px}
+@media(max-width:819px){
+ body header{padding:12px 4vw;gap:4px}
+ body header b{font-size:19px;gap:4px}
+ header b svg{width:21px}
+ body header nav{gap:0}
+ body header nav a{font-size:12px;padding:7px}
+ body header nav a[href="/help"]{display:none}
+ body #word{background:radial-gradient(ellipse 70% 30% at 50% 29%,#87472480,transparent)}
+ body #hero{align-items:flex-end;padding: max(310px,50svh) 5vw 26px;min-height:100svh}
+ #hero .copy{width:100%}
+ body #hero h1{font-size:10.7vw;margin:9px 0 12px}
+ #hero em:before{content:" "}
+ #hero br,.scroll{display:none}
+ #hero .console{margin-top:14px}
+ body .chips{gap:5px;margin-top:12px}
+ body .chips button{font-size:13px;padding:0 9px;gap:4px}
+ body .pin li{font-size:14px}
+ body .full[data-view=living]{align-items:flex-end;padding-bottom:36px}
+}
+@media(max-width:370px){.chips svg{display:none}}
+</style></head>
 <body>
 <style>
 #word{position:fixed;left:0;right:0;top:9vh;text-align:center;font-size:27vw;font-weight:800;font-stretch:75%;line-height:.9;color:#2A1D16;pointer-events:none;z-index:0;letter-spacing:-.03em}
@@ -50,24 +104,105 @@ h2{font-size:clamp(46px,6.4vw,92px)}
 </style>
 <div id="word" aria-hidden="true">HUKUM</div>
 <canvas id="gl" aria-label="3D model of the rooms and the controller board"></canvas>
-<header><b>Hukum</b><nav aria-label="Account and help"><a href="/login">Login</a><a href="/signup">Sign Up</a><a href="/guest_login">Guest's Login</a><a href="/help">Help</a></nav></header>
-<main>
-<section class="full" id="hero" data-view="hero" data-bg="#120E0C">
+<header><b><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 25V13L16 3l13 10v12M10 18v9m6-14v14m6-9v9"/></svg>Hukum</b><nav aria-label="Account and help"><a href="/login">Log in</a><a href="/help">Help</a><a href="/guest_login">Try as guest</a><a href="/signup">Sign up ↗</a></nav></header>
+<style>
+body:has(#hero){background-color:#f5eee2}
+#hero,body:has(#word:not([hidden])) header{color:#261d1a}
+body:has(#word:not([hidden])) header{background:linear-gradient(#f5eee2,transparent)}
+body:has(#word:not([hidden])) header nav a:last-child,.send{background:#251c19;color:white}
+body #word{background:radial-gradient(ellipse 28% 7% at 70% 80%,#76432140,transparent),radial-gradient(ellipse 43% 49% at 72% 53%,#efcba3,transparent)}
+#hero em,#hero .kicker,body:has(#word:not([hidden])) header b svg{color:#c74620}
+body #hero h1{font-size:min(7.7vw,13vh);line-height:.97;letter-spacing:-.048em;word-spacing:.055em}
+#hero .intro,#hero #reply,#hero .scroll{color:#63554c}
+#hero .say{background:#fffaf3;border-color:#33211225;box-shadow:0 8px 24px #6534140c}
+#hero #mic,#hero .chips button[aria-pressed=true],#hero #reply:before{background:#ce461e;color:white}
+#hero .chips button{border-color:#40271538}
+#hero .chips button:hover{border-color:#ce461e}
+.angles{position:absolute;bottom:3vh;left:70%;transform:translateX(-50%);display:flex;align-items:center;gap:18px;font-size:14px;font-weight:600;white-space:nowrap}
+.angles button{border:1px solid #33211240;border-radius:50%;width:38px;height:38px;background:transparent;font-size:20px}
+.angles button:hover{background:#251c19;color:white}
+@media(max-width:819px){
+ body #word{background:radial-gradient(ellipse 50% 28% at 50% 29%,#efcba3,transparent)}
+ body #hero{padding-top:max(370px,54svh)}
+ body #hero h1{font-size:min(10.6vw,64px)}
+ #hero br{display:none}
+ #hero h1 em:before{content:none}
+ .angles{top:68px;left:4%;right:4%;transform:none;bottom:auto;justify-content:space-between;pointer-events:none}
+ .angles span{display:none}
+ .angles button{pointer-events:auto;background:#fff9}
+}
+</style><style>
+/* Full-screen miniature theatre */
+body:has(#hero){background:#30111e}
+body #word{display:flex;align-items:flex-start;justify-content:center;inset:0;overflow:hidden;background:radial-gradient(ellipse 45% 44% at 50% 46%,#de7147 0%,#8a322e 45%,transparent 100%),linear-gradient(#260e1a,#511923 58%,#240e17);color:#ffcd98;font-size:min(25vw,37svh);line-height:.86;letter-spacing:-.069em;padding:9svh .065em 0 0;font-stretch:85%;font-weight:800}
+body #word[hidden]{display:none}
+#word:after{display:none;content:"";position:absolute;bottom:17%;width:48%;height:9%;background:radial-gradient(ellipse,#15040be6,transparent 70%);filter:blur(9px)}
+body:has(#word:not([hidden])) header{background:none;color:#ffecd6}
+body:has(#word:not([hidden])) header b svg{color:#ffad77}
+body:has(#word:not([hidden])) header nav a:last-child{background:#ffdfb9;color:#381424}
+body #hero{height:100svh;min-height:580px;padding:0;color:#ffecd6;display:block}
+body #hero .copy{width:100%;height:100%}
+body #hero h1{position:absolute;left:4vw;top:52%;font-size:clamp(34px,4.3vw,84px);line-height:.97;letter-spacing:-.05em}
+body #hero h1 em,body #hero .kicker{color:#ffad77}
+body #hero .kicker{position:absolute;left:4vw;top:50%;font-size:10px}
+#hero .intro{display:none}
+body #hero .console{position:absolute;bottom:2svh;left:50%;transform:translateX(-50%);width:min(810px,92%);margin:0}
+#hero .say{background:#210e15cc;border-color:#ffd2ae55;color:#fff2df;padding:6px}
+#hero #mic,#hero .chips button[aria-pressed=true]{background:#ffb77d;color:#32101c}
+#hero .send{background:#ffffff14}
+#hero .chips{margin:0;flex-wrap:nowrap;gap:6px}
+#hero .chips button{border-color:#ffdfbd40}
+#hero #reply{text-align:center;color:#ffe3c6;min-height:28px;padding:7px 0 0}
+#hero #reply:before{background:#ffb77d}
+#hero .scroll{color:#ffdfbd;left:4vw;bottom:6vh;font-size:10px}
+#hero .angles{left:auto;right:4vw;top:55%;bottom:auto;transform:none;gap:12px}
+#hero .angles button{color:inherit;border-color:#ffdfbd66;background:#44172355}
+#hero .angles button:hover{background:#ffdfbd;color:#35131b}
+@media(min-width:900px){
+ #hero .console{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 14px}
+ #hero #reply{grid-column:1/-1}
+ #hero .say{min-width:0}
+}
+@media(max-width:1210px){#hero .scroll{display:none}}
+@media(max-width:899px){
+ body #word{padding-top:12svh;font-size:25vw}
+ body #hero h1{left:0;top:auto;bottom:180px;width:100%;text-align:center;font-size:min(8.8vw,48px);margin:0}
+ #hero h1 br,#hero .kicker{display:none}
+ #hero .angles{left:4%;right:4%;top:42%;justify-content:space-between;pointer-events:none}
+ #hero .angles button{pointer-events:auto}
+ #hero .angles span{display:none}
+ #hero .chips{justify-content:center;margin-top:10px}
+ body #hero .console{width:min(92%,490px)}
+}
+</style><main>
+<section class="full" id="hero" data-view="hero" data-bg="#30111e">
   <div class="copy">
-    <h1>Say it.<br>Watch it.<br><em>See how.</em></h1>
+    <small class="kicker">Interactive smart home</small>
+    <h1>A room <br>that <em>listens.</em></h1>
+    <p class="intro">Try “turn on the fan” or tap a switch below.</p>
     <div class="console">
       <form class="say" id="form">
         <button type="button" id="mic" aria-label="Speak a command" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-        <input id="cmd" aria-label="Type a command" placeholder="type: lights on" autocomplete="off">
+        <input id="cmd" aria-label="Type a command" placeholder="Try “fan on”" autocomplete="off">
+      <button class="send" aria-label="Send command"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
       </form>
       <div class="chips" id="chips"></div>
-      <div id="reply" aria-live="polite">The room is dark. Give it an order.</div>
+      <div id="reply" aria-live="polite">Living room · Lights on</div>
     </div>
   </div>
+  <div class="angles" aria-label="Room angle"><button aria-label="Previous angle">←</button><span>Living room</span><button aria-label="Next angle">→</button></div>
+  <a class="scroll" href="#journey">↓ &nbsp; See how it works</a>
 </section>
 
 <style>
 #journey{height:440vh}
+@media(prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ header,header b svg,header nav a:last-child{transition:color .35s,background-color .35s}
+}
+body:has(#journey) header{background:none}
+#hero,#journey .copy{will-change:opacity}
+
 .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:80px 4vw}
 .pin ol{list-style:none;margin-top:28px}
 #bar{height:3px;background:rgba(242,233,218,.25);border-radius:9px;margin-top:18px;overflow:hidden}
@@ -96,11 +231,85 @@ h2{font-size:clamp(46px,6.4vw,92px)}
 
 <style>
 #hardware{height:320vh}
+/* The document owns scrolling below the hardware. Only animate the contents. */
+@keyframes enterSection{
+ from{opacity:0;transform:translate3d(0,24px,0)}
+ to{opacity:1;transform:translate3d(0,0,0)}
+}
+@supports (animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+  .solid .wrap,#dash .wrap,footer b{
+    animation:enterSection linear both;
+    animation-timeline:view();
+    animation-range:entry 0% entry 60%;
+  }
+ }
+}
+body.motion-ready .solid{position:relative;border-radius:clamp(18px,3vw,48px) clamp(18px,3vw,48px) 0 0}
+body.motion-ready #dash{position:relative}
+body.motion-ready header{transition:color .18s}
+body.motion-ready:has(#journey) header[data-lower]{background:linear-gradient(var(--nav-bg) 88%,transparent)}
+@media(max-width:819px){
+ #journey .pin ol{display:grid;grid-template-columns:repeat(3,1fr);gap:0 6px}
+ #journey .pin li{font-size:14px;padding:3px 0}
+ #hero .angles{top:clamp(64px,14svh,110px);left:2vw;right:2vw}
+ #hero .angles button{width:40px;height:40px}
+ body #labels span{font-size:12px;padding:5px 8px}
+ .solid .path{font-size:14px;grid-template-columns:1.1fr 1.4fr .8fr}
+ .solid .path div+div{padding-left:17px}
+ .solid .path div+div:before{width:11px}
+ #dash{min-height:90svh}
+}
+@media(max-width:819px) and (max-height:735px){
+ #journey .pin h2,#hardware .pin h2{font-size:28px}
+ #journey .pin ol{margin-top:6px}
+ #journey #explain{font-size:14px;margin-top:6px;min-height:44px}
+ #journey #packet{padding:8px;font-size:12px;margin-top:6px}
+ #bar{margin-top:6px}
+ #hardware .lead,[data-view=living] .lead{font-size:15px;margin-top:10px}
+}
+@media(max-width:370px){
+ #hero .angles{top:10svh}
+ body header nav a{padding:6px 5px}
+}
+
+
+
+body.motion-ready header{color:var(--nav-color,var(--cream))}
+@media(max-height:490px) and (orientation:landscape){
+ body #hero{min-height:100svh}
+ body header{padding:6px 3vw}
+ body #hero h1,#hero .kicker,#hero #reply,#hero .scroll{display:none}
+ #hero .angles{top:44%;left:4vw;right:4vw;transform:none;justify-content:space-between;pointer-events:none}
+ #hero .angles button{pointer-events:auto}
+ #hero .angles span{display:none}
+ body #hero .console{width:94%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+ #hero .chips{margin:0}
+ #hero .chips button{font-size:12px;padding:0 8px}
+ #hero .chips svg{display:none}
+ #hero .say{min-width:0;padding:3px}
+ #hero #cmd{font-size:13px}
+ body .pin,body .full[data-view=living]{justify-content:center;align-items:flex-start;padding:48px 3vw 8px;flex-direction:column}
+ body .pin .copy,body .full[data-view=living] .copy{width:38vw}
+ #journey .pin h2,#hardware .pin h2,body .full h2{font-size:26px}
+ body .pin .lead,body .full .lead,#explain{font-size:13px;line-height:1.3;margin-top:8px}
+ #journey .pin ol{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:6px}
+ #journey .pin li{font-size:12px;gap:4px;padding:1px 0}
+ #steps li i{width:5px;height:5px}
+ #packet{font-size:11px;padding:6px;margin-top:6px}
+ #hardware .pin:before{background:linear-gradient(90deg,#071311ed,transparent 60%)}
+}
+body.motion-ready #labels span{transition:none}
+#hardware .pin{isolation:isolate}
+#hardware .pin:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--close-up,0);background:linear-gradient(90deg,#071311f7,#071311cf 25%,transparent 53%)}
+@media(max-width:819px){#hardware .pin:before{background:linear-gradient(0deg,#071311fa,#071311dd 26%,transparent 55%)}}
+
+
 #labels{position:fixed;inset:0;z-index:3;pointer-events:none}
 #labels span{position:absolute;left:0;top:0;white-space:nowrap;font-size:14px;font-weight:600;background:var(--cream);color:var(--ink);border-radius:99px;padding:5px 12px;opacity:0;transition:opacity .3s}
 </style>
 <section id="hardware" data-view="board" data-bg="#0C0F10">
-  <div class="pin"><div class="copy"><h2>Open the <em>box</em></h2><p class="lead">Scroll to pull it apart. Lights and fan go through rated relays. The AC gets an infrared signal, like its own remote, so its mains is never switched.</p></div></div>
+  <div class="pin"><div class="copy"><h2>Open the <em>box</em></h2><p class="lead">Scroll to lift the cover and inspect the controller. Lights and fan go through rated relays. The AC gets an infrared signal, like its own remote, so its mains is never switched.</p></div></div>
 </section>
 <div id="labels"></div>
 
@@ -148,7 +357,7 @@ footer b{display:block;text-align:center;font-size:25vw;font-weight:800;font-str
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const still=matchMedia('(prefers-reduced-motion: reduce)');
 const NAMES=['Living room'];
-let state=[{light:false,fan:false,ac:false}];
+let state=[{light:true,fan:false,ac:false}];
 let onChange=()=>{};
 const label=(r,d)=>d==='light'?'Lights':d==='ac'?'AC':'Fan';
 
@@ -170,7 +379,9 @@ function run(text){
   }
   $('#reply').textContent='Heard "'+text+'". '+msg;render();
 }
-function chip(r,d,short){const b=document.createElement('button');b.type='button';b.dataset.r=r;b.dataset.dev=d;b.textContent=label(r,d);b.onclick=()=>{set(r,d,!state[r][d]);$('#reply').textContent=NAMES[r]+': '+label(r,d).toLowerCase()+(state[r][d]?' on.':' off.')};return b}
+function chip(r,d,short){const b=document.createElement('button');b.type='button';b.dataset.r=r;b.dataset.dev=d;b.textContent=label(r,d);
+ const paths={light:'M9 18c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM10 22h4',fan:'M12 12C3 1 20-2 15 7ZM12 12C26 9 21 25 15 17ZM12 12C7 25-5 13 6 12Z',ac:'M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3'};
+ b.insertAdjacentHTML('afterbegin','<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"><path d="'+paths[d]+'"/></svg>');b.onclick=()=>{set(r,d,!state[r][d]);$('#reply').textContent=NAMES[r]+': '+label(r,d).toLowerCase()+(state[r][d]?' on.':' off.')};return b}
 ['light','fan','ac'].forEach(d=>$('#chips').append(chip(0,d)));
 const allOff=document.createElement('button');allOff.type='button';allOff.textContent='All off';allOff.onclick=()=>run('all off');$('#chips').append(allOff);
 $$('[data-chips]').forEach(el=>Object.keys(state[0]).forEach(d=>el.append(chip(+el.dataset.chips,d))));
@@ -206,31 +417,55 @@ const {RoundedBoxGeometry}=await import('three/addons/geometries/RoundedBoxGeome
 const {mergeGeometries}=await import('three/addons/utils/BufferGeometryUtils.js');
 const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
 const renderer=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:true,alpha:true,powerPreference:'high-performance'});
-let ratio=Math.min(devicePixelRatio,1.5);renderer.setPixelRatio(ratio);
+let ratio=Math.min(devicePixelRatio,1.35,Math.sqrt(2300000/(innerWidth*innerHeight)));renderer.setPixelRatio(ratio);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
 const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(22,1,.5,300);
-const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.18;
+const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.29;
 scene.add(new THREE.HemisphereLight(0x9fb0d8,0x4a3426,.8));
-const moon=new THREE.DirectionalLight(0xb5c6f0,1.15);moon.position.set(7,13,9);moon.castShadow=true;moon.shadow.mapSize.set(2048,2048);moon.shadow.bias=-.0004;moon.shadow.normalBias=.03;
+const edgeLight=new THREE.DirectionalLight(0xffc18a,1.25);
+edgeLight.position.set(-6,8,-5);scene.add(edgeLight);
+const moon=new THREE.DirectionalLight(0xb5c6f0,1.15);moon.position.set(7,13,9);moon.castShadow=true;moon.shadow.mapSize.set(1024,1024);moon.shadow.bias=-.0004;moon.shadow.normalBias=.03;
 Object.assign(moon.shadow.camera,{left:-10,right:10,top:10,bottom:-10});scene.add(moon);
 
 /* painted textures */
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-function tex(w,h,draw,rep){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...rep)}return t}
-const speckle=(g,w,h,n,a)=>{for(let i=0;i<n;i++){g.fillStyle=rnd()>.5?`rgba(255,255,255,${a})`:`rgba(0,0,0,${a})`;g.fillRect(rnd()*w,rnd()*h,2,2)}};
-const woodTex=tex(1024,1024,(g,w,h)=>{const n=12,p=h/n;for(let i=0;i<n;i++){let x=-rnd()*400;while(x<w){const len=280+rnd()*380;g.fillStyle=`hsl(${22+rnd()*7},${42+rnd()*10}%,${31+rnd()*11}%)`;g.fillRect(x,i*p,len,p);
-  for(let k=0;k<22;k++){g.strokeStyle=`rgba(40,18,6,${.05+rnd()*.14})`;g.lineWidth=1+rnd()*2;const y=i*p+rnd()*p;g.beginPath();g.moveTo(x,y);g.bezierCurveTo(x+len*.3,y+rnd()*8-4,x+len*.6,y+rnd()*8-4,x+len,y);g.stroke()}
-  g.fillStyle='rgba(20,8,2,.55)';g.fillRect(x,i*p,3,p);x+=len}g.fillStyle='rgba(20,8,2,.5)';g.fillRect(0,i*p,w,3)}});
-const plaster=tex(512,512,(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);speckle(g,w,h,9000,.045)},[2,2]);
-const weave=tex(256,256,(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);for(let i=0;i<w;i+=4){g.fillStyle='rgba(0,0,0,.1)';g.fillRect(i,0,2,h);g.fillRect(0,i,w,2)}speckle(g,w,h,3000,.08)},[3,3]);
-const rugTex=tex(1024,768,(g,w,h)=>{g.fillStyle='#A53F28';g.fillRect(0,0,w,h);const rect=(m,c,l)=>{g.strokeStyle=c;g.lineWidth=l;g.strokeRect(m,m,w-2*m,h-2*m)};rect(34,'#EBD3A6',22);rect(78,'#1F4A47',34);rect(112,'#EBD3A6',8);
-  for(let x=200;x<w-180;x+=105)for(let y=190;y<h-170;y+=98){g.save();g.translate(x+24,y+12);g.rotate(Math.PI/4);g.fillStyle=(x+y)%2?'#EBD3A6':'#E08A3C';g.fillRect(-20,-20,40,40);g.fillStyle='#1F4A47';g.fillRect(-8,-8,16,16);g.restore()}speckle(g,w,h,26000,.09)});
-const sky=tex(512,512,(g,w,h)=>{const l=g.createLinearGradient(0,0,0,h);l.addColorStop(0,'#101a3a');l.addColorStop(.7,'#394a7c');l.addColorStop(1,'#8a5f6e');g.fillStyle=l;g.fillRect(0,0,w,h);
-  g.fillStyle='#fff3d6';g.beginPath();g.arc(370,110,34,0,7);g.fill();for(let i=0;i<70;i++){g.globalAlpha=rnd();g.fillRect(rnd()*w,rnd()*260,2,2)}g.globalAlpha=1;
-  for(let x=0;x<w;){const bw=34+rnd()*46,bh=80+rnd()*170;g.fillStyle='#0c1022';g.fillRect(x,h-bh,bw,bh);for(let y=h-bh+10;y<h-8;y+=18)for(let c=x+7;c<x+bw-8;c+=14)if(rnd()>.62){g.fillStyle='#ffcf7a';g.fillRect(c,y,6,8)}x+=bw+3}});
-const art=(a,b)=>tex(256,320,(g,w,h)=>{g.fillStyle='#EFE4CC';g.fillRect(0,0,w,h);g.fillStyle=a;g.beginPath();g.arc(128,130,72,0,7);g.fill();g.fillStyle=b;g.beginPath();g.moveTo(24,290);g.quadraticCurveTo(100,130,232,290);g.fill();speckle(g,w,h,2500,.06)});
-
+// Generate RGBA pixels directly so WebGL never needs canvas readback.
+function pixels(w,h,paint,repeat=1,linear=false){
+ const data=new Uint8Array(w*h*4);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const i=((h-1-y)*w+x)*4;
+  const [r,g,b,a=255]=paint(x,y);
+  data[i]=r;data[i+1]=g;data[i+2]=b;data[i+3]=a;
+ }
+ const t=new THREE.DataTexture(data,w,h);
+ t.colorSpace=linear?THREE.NoColorSpace:THREE.SRGBColorSpace;
+ t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.setScalar(repeat);
+ t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;
+ t.anisotropy=4;t.needsUpdate=true;return t;
+}
+const grain=(x,y)=>{const n=Math.sin(x*12.9898+y*78.233)*43758.545;return n-Math.floor(n)};
+const woodTex=pixels(768,768,(x,y)=>{
+ const row=y>>6,u=x+Math.floor(grain(row,7)*256),v=y%64;
+ const streak=Math.sin(y*2.8+2*Math.sin(x*.019+row));
+ const f=(u%256<2||v<2)?.55:.84+.21*grain(u>>8,row)+.045*streak+.035*rnd();
+ return [159*f,97*f,60*f];
+});
+const plaster=pixels(128,128,()=>{const c=244+rnd()*11;return [c,c,c]},3);
+const weave=pixels(128,128,(x,y)=>{const c=248-((x%4<2)+(y%4<2))*11+rnd()*7;return [c,c,c]},4);
+const rugTex=pixels(768,576,(x,y)=>{
+ const d=Math.min(x,y,767-x,575-y);
+ const sand=[242,204,153],ink=[28,72,71],rust=[170,66,39];
+ if(d<84)return d<15||d>37&&d<46||d>69&&d<78?rust:d>46&&d<70?ink:sand;
+ const k=Math.abs(x%96-48)+Math.abs(y%96-48);
+ return k<7?ink:k<19?sand:rust;
+});
+const sky=pixels(512,512,(x,y)=>{
+ if(Math.hypot(x-365,y-103)<34)return [255,239,198];
+ if(y>492-215*grain(x>>5,3))return x%16<5&&y%19<7&&grain(x>>4,Math.floor(y/19))>.64?[255,193,110]:[16,21,44];
+ if(grain(x>>1,y>>1)>.999)return [255,244,213];
+ return [23+y*.18,32+y*.14,73+y*.14];
+});
 const cache=new Map();
 const mat=(c,o={})=>{const make=()=>new THREE.MeshStandardMaterial({color:c,roughness:.75,...o});if('emissive' in o)return make();
   const key=c+JSON.stringify(o,(k,v)=>k==='map'?v.uuid:v);if(!cache.has(key))cache.set(key,make());return cache.get(key)};
@@ -238,17 +473,28 @@ const cloth=c=>mat(c,{map:weave,roughness:.95});
 const brass=mat(0xc8975a,{metalness:.85,roughness:.28,envMapIntensity:3});
 const dark=mat(0x1d1714,{roughness:.45});
 function mesh(p,geo,c,x,y,z){const m=new THREE.Mesh(geo,c.isMaterial?c:mat(c));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m}
-const box=(p,w,h,d,c,x,y,z,r=.06)=>mesh(p,new RoundedBoxGeometry(w,h,d,4,Math.min(r,w/2.1,h/2.1,d/2.1)),c,x,y,z);
+const box=(p,w,h,d,c,x,y,z,r=.06)=>mesh(p,r===0?new THREE.BoxGeometry(w,h,d):new RoundedBoxGeometry(w,h,d,r<.05?1:r<.15?2:3,Math.min(r,w/2.1,h/2.1,d/2.1)),c,x,y,z);
 const cyl=(p,a,b,h,c,x,y,z,s=40)=>mesh(p,new THREE.CylinderGeometry(a,b,h,s),c,x,y,z);
 const flat=(p,w,h,c,x,y,z)=>{const m=mesh(p,new THREE.PlaneGeometry(w,h),c,x,y,z);m.castShadow=false;return m};
-const glowTex=tex(128,128,g=>{const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.3,'rgba(255,255,255,.32)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,128,128)});
+const glowTex=pixels(128,128,(x,y)=>[255,255,255,255*Math.max(0,1-Math.hypot(x-64,y-64)/64)**3]);
 const glow=(p,c,s,x,y,z)=>{const m=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:c,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));m.scale.setScalar(s);m.position.set(x,y,z);p.add(m);return m};
 
 /* the room: 10 x 10 */
 const g=new THREE.Group();scene.add(g);
-box(g,10.4,.7,10.4,0x231a15,0,-.37,0,.18);
-const floor=flat(g,10,10,mat(0xffffff,{map:woodTex,roughness:.48,envMapIntensity:1.6}),0,.001,0);floor.rotation.x=-Math.PI/2;
-const wallL=mat(0x3c736a,{map:plaster}),wallB=mat(0x477f74,{map:plaster}),trim=mat(0xe9dcc0,{roughness:.6});
+/* Continuous floor fading into the surrounding stage. */
+const falloff=pixels(512,512,(i,j)=>{
+ const x=i/25.6-10,z=j/25.6-10;
+ const edge=Math.hypot(Math.max(0,Math.abs(x)-3.9),Math.max(0,Math.abs(z)-3.9));
+ const t=Math.min(1,Math.max(0,(edge-.45)/4.1));
+ return [255,255*(1-t*t*(3-2*t)),255];
+},1,true);
+woodTex.wrapS=woodTex.wrapT=THREE.RepeatWrapping;
+woodTex.repeat.set(2,2);
+const floor=flat(g,20,20,mat(0xf0c3a2,{map:woodTex,alphaMap:falloff,transparent:true,depthWrite:false,roughness:.72}),0,.001,0);
+floor.rotation.x=-Math.PI/2;floor.renderOrder=-3;
+const ambientShadow=flat(g,24,22,new THREE.MeshBasicMaterial({map:glowTex,color:0x180812,transparent:true,opacity:.97,depthWrite:false}),0,-.018,0);
+ambientShadow.rotation.x=-Math.PI/2;ambientShadow.renderOrder=-4;
+const wallL=mat(0x327675,{map:plaster}),wallB=mat(0xe5b58a,{map:plaster}),trim=mat(0xe9dcc0,{roughness:.6});
 box(g,.3,6,10,wallL,-5.15,3,0,.04);box(g,10.3,6,.3,wallB,-.15,3,-5.15,.04);
 box(g,.08,.22,10,trim,-4.96,.11,0,.02);box(g,10,.22,.08,trim,0,.11,-4.96,.02);
 box(g,.36,.16,10.1,trim,-5.15,6.05,0,.05);box(g,10.4,.16,.36,trim,-.15,6.05,-5.15,.05);
@@ -270,12 +516,20 @@ cyl(g,.2,.14,.42,0xe9dcc0,-.85,1.16,-4.4);cyl(g,.28,.28,.14,dark,-4.1,1.0,-4.4);
 [2.05,2.9].forEach(y=>box(g,2.3,.09,.5,mat(0x5a3420),3.5,y,-4.75,.02));
 for(const y of[2.09,2.94]){let x=2.5;while(x<3.9){const w=.08+rnd()*.09,h=.38+rnd()*.26;box(g,w,h,.34,[0xd2703a,0xe9dcc0,0x1f4a47,0xa53f28,0xd9a25f][rnd()*5|0],x+w/2,y+h/2,-4.75,.015);x+=w+.015}}
 cyl(g,.14,.1,.24,0xb35a36,4.35,2.22,-4.72);mesh(g,new THREE.SphereGeometry(.2,20,16),brass,4.3,3.14,-4.72);
-[[.75,'#D2703A','#1F4A47'],[1.95,'#1F4A47','#A53F28']].forEach(([x,a,b])=>{box(g,1.02,1.28,.09,dark,x,3.0,-4.93,.03);flat(g,.9,1.16,mat(0xffffff,{map:art(a,b)}),x,3.0,-4.87)});
+/* Sunset relief inside a recessed arch */
+const arch=new THREE.Shape();
+arch.moveTo(-1.24,0);arch.lineTo(-1.24,3.38);arch.absarc(0,3.38,1.24,Math.PI,0,true);arch.lineTo(1.24,0);arch.closePath();
+mesh(g,new THREE.ExtrudeGeometry(arch,{depth:.085,bevelThickness:.025,bevelSize:.025,curveSegments:32}),0xb24a29,1.04,.85,-4.91);
+mesh(g,new THREE.CircleGeometry(.61,64),0xffd583,1.04,4.28,-4.79);
+for(let k=0;k<10;k++)box(g,2.35,.038,.04,brass,1.04,3.52-k*.13,-4.78,.015);
+for(const x of [2.35,4.69])box(g,.09,5.65,.48,0x73442c,x,2.88,-4.74);
+for(const y of [1.18,3.86,5.35])box(g,2.36,.1,.5,0x73442c,3.52,y,-4.75);
+for(let k=0;k<3;k++)cyl(g,.13,.25,.52+k*.14,[0x195356,0xc76331,0xf7dfb3][k],2.89+.61*k,4.17+k*.07,-4.71);
 /* rug */
-const rug=flat(g,6,4.5,mat(0xffffff,{map:rugTex,roughness:1}),.4,.035,.55);rug.rotation.x=-Math.PI/2;rug.castShadow=false;box(g,6,.03,4.5,0x7c2e1d,.4,.015,.55,.01);
+const rug=flat(g,6.7,5.35,mat(0xffffff,{map:rugTex,roughness:1}),.4,.035,.55);rug.rotation.x=-Math.PI/2;rug.castShadow=false;box(g,6.7,.03,5.35,0x7c2e1d,.4,.015,.55,.01);
 /* sofa, facing the TV */
-const sofa=new THREE.Group();sofa.position.set(.5,0,2.65);sofa.rotation.y=Math.PI;g.add(sofa);
-const s1=cloth(0xd2703a),s2=cloth(0xe2874a);
+const sofa=new THREE.Group();sofa.position.set(2.05,0,-2.98);sofa.rotation.y=-.13;g.add(sofa);
+const s1=cloth(0xc24121),s2=cloth(0xef6030);
 box(sofa,4.3,.5,1.6,s1,0,.52,0,.2);box(sofa,4.3,1.05,.45,s1,0,1.15,-.66,.22);[-2.1,2.1].forEach(x=>box(sofa,.5,.95,1.65,s1,x,.8,0,.24));
 [-1.23,0,1.23].forEach(x=>{box(sofa,1.2,.3,1.2,s2,x,.9,.14,.14);box(sofa,1.18,.78,.34,s2,x,1.34,-.39,.17).rotation.x=-.14});
 [[-2.1,-.6],[2.1,-.6],[-2.1,.65],[2.1,.65]].forEach(([x,z])=>cyl(sofa,.07,.045,.3,brass,x,.15,z));
@@ -287,7 +541,7 @@ const top=cyl(g,1.05,1.05,.11,mat(0x3d2214,{roughness:.22,envMapIntensity:2.5}),
 box(g,.75,.08,.52,0x1f4a47,.0,.88,.15,.01).rotation.y=.25;box(g,.68,.07,.46,0xebd3a6,.02,.955,.15,.01).rotation.y=-.1;
 cyl(g,.14,.12,.24,0xf2e9da,.95,.955,.3);const handle=mesh(g,new THREE.TorusGeometry(.08,.022,10,20),0xf2e9da,1.1,.96,.3);
 /* armchair and pouf */
-const chair=new THREE.Group();chair.position.set(3.55,0,-.35);chair.rotation.y=-1.75;g.add(chair);
+const chair=new THREE.Group();chair.position.set(-2.55,0,.05);chair.rotation.y=1.02;g.add(chair);
 const c1=cloth(0x24555a);box(chair,1.6,.45,1.4,c1,0,.55,0,.2);box(chair,1.6,1.15,.38,c1,0,1.2,-.6,.19).rotation.x=-.1;[-.75,.75].forEach(x=>box(chair,.28,.75,1.35,c1,x,.82,.02,.13));
 box(chair,1.2,.22,1.05,cloth(0x2f6b6f),0,.85,.1,.11);[[-.6,-.5],[.6,-.5],[-.6,.5],[.6,.5]].forEach(([x,z])=>cyl(chair,.05,.03,.36,brass,x,.18,z));
 const pouf=cyl(g,.55,.58,.5,cloth(0xd9a25f),-2.7,.28,1.5);
@@ -298,23 +552,43 @@ const leafMats=[0x3f7a48,0x57955a,0x2f6040].map(c=>mat(c,{side:THREE.DoubleSide,
 function plant(x,z,sc,n){cyl(g,.36*sc,.26*sc,.62*sc,0xb35a36,x,.31*sc,z);cyl(g,.33*sc,.33*sc,.04,0x2a1a10,x,.62*sc,z);
   for(let k=0;k<n;k++){const a=k*2.4,h=(.65+k/n*1.3)*sc,q=new THREE.Group();q.position.set(x,h,z);q.rotation.y=a;g.add(q);const l=mesh(q,leafGeo,leafMats[k%3],0,0,.06*sc);l.rotation.x=1.15-k/n*.85;l.scale.setScalar(sc*(.75+rnd()*.3))}
   cyl(g,.025,.035,1.3*sc,0x3f5a35,x,1.2*sc,z)}
-plant(-4.3,3.9,1.35,22);plant(4.35,-4.3,.9,16);
+plant(-4.3,3.9,.86,22);plant(4.4,1.2,1.15,21);
 /* arc floor lamp */
-cyl(g,.45,.5,.1,dark,4.2,.05,3.3);
-const arc=new THREE.CatmullRomCurve3([[4.2,.1,3.3],[4.3,2.6,3.3],[3.9,4.1,2.8],[2.9,4.3,2.0],[2.3,3.8,1.6]].map(a=>new THREE.Vector3(...a)));
+cyl(g,.45,.5,.1,dark,4.54,.05,-.45);
+const arc=new THREE.CatmullRomCurve3([[4.54,.1,-.45],[4.54,2.6,-.45],[4.28,3.85,-.55],[3.41,4.15,-.73],[2.94,3.8,-.86]].map(a=>new THREE.Vector3(...a)));
 mesh(g,new THREE.TubeGeometry(arc,60,.05,10),brass,0,0,0);
 const shade=mat(0xe6cf9f,{emissive:0xffa552,emissiveIntensity:0,side:THREE.DoubleSide});
-mesh(g,new THREE.SphereGeometry(.55,32,16,0,Math.PI*2,0,Math.PI/2),shade,2.3,3.35,1.6);
-const bulb=mat(0xfff0d0,{emissive:0xffc074,emissiveIntensity:0});mesh(g,new THREE.SphereGeometry(.2,20,16),bulb,2.3,3.38,1.6).castShadow=false;
+mesh(g,new THREE.SphereGeometry(.55,32,16,0,Math.PI*2,0,Math.PI/2),shade,2.94,3.35,-.86);
+const bulb=mat(0xfff0d0,{emissive:0xffc074,emissiveIntensity:0});mesh(g,new THREE.SphereGeometry(.2,20,16),bulb,2.94,3.38,-.86).castShadow=false;
 /* table lamp on the TV unit side */
 cyl(g,.34,.34,.7,mat(0x4a2a18),-4.35,.35,-2.6);cyl(g,.05,.12,.5,brass,-4.35,.95,-2.6);const sh2=cyl(g,.24,.42,.46,shade,-4.35,1.4,-2.6);sh2.castShadow=false;
 /* lights */
-const lights=[[2.3,3.2,1.6,34,true],[-4.1,1.6,-2.4,9,false],[-2.5,4.9,-4.5,8,false]].map(([x,y,z,p,sh])=>{const l=new THREE.PointLight(0xffa552,0,16,1.7);l.position.set(x,y,z);l.userData.p=p;if(sh){l.castShadow=true;l.shadow.mapSize.set(1024,1024);l.shadow.bias=-.002;l.shadow.radius=5}g.add(l);return l});
-const glows=[glow(g,0xffa552,3.2,2.3,3.15,1.6),glow(g,0xffa552,2,-4.35,1.45,-2.55)];
+const lights=[[2.94,3.2,-.86,34,true],[-4.1,1.6,-2.4,9,false],[-2.5,4.9,-4.5,8,false]].map(([x,y,z,p,sh])=>{const l=new THREE.PointLight(0xffa552,0,16,1.7);l.position.set(x,y,z);l.userData.p=p;if(sh){l.castShadow=true;l.shadow.mapSize.set(512,512);l.shadow.bias=-.002;l.shadow.radius=5}g.add(l);return l});
+const glows=[glow(g,0xffa552,3.2,2.94,3.15,-.86),glow(g,0xffa552,2,-4.35,1.45,-2.55)];
 const cove=mat(0xffd9a0,{emissive:0xffb060,emissiveIntensity:0});box(g,4.2,.06,.06,cove,-2.5,5.82,-4.84,.02);box(g,4.1,.04,.04,cove,-2.5,.95,-4.82,.01);
 const fill=new THREE.PointLight(0xffc58a,0,18,1.4);fill.position.set(.5,5,.5);g.add(fill);
+/* Built-in window bench and upholstered chaise */
+box(g,1.22,.54,3.76,0x874729,-4.31,.3,.38,.08);
+box(g,1.24,.24,3.79,cloth(0xf0d8b1),-4.31,.69,.38,.11);
+for(let i=0;i<15;i++)box(g,.055,.45,.055,brass,-3.69,.3,-1.31+i*.24,.015);
+box(sofa,1.53,.44,1.62,s1,1.46,.56,1.43,.18);
+box(sofa,1.53,.32,1.6,s2,1.46,.9,1.43,.15);
+for(let i=0;i<3;i++)box(sofa,1.14,.72,.1,cloth(i===1?0xefaa59:0xef693b),1.22*(i-1),1.37,-.2,.05).rotation.x=-.14;
+const contact= new THREE.MeshBasicMaterial({map:glowTex,color:0x200d09,transparent:true,opacity:.95,depthWrite:false});
+for(const [x,z,w,d] of [[2,-2.85,7,3.6],[3.3,-1.5,3,3],[4.54,-.45,2,2],[-4.3,3.9,2,2],[-4.3,.4,3,6],[-2.55,.05,3.7,3.5],[.4,.15,4,2.5],[-2.7,1.5,2,2],[4.4,1.2,1.6,1.6]]){
+ const patch=flat(g,w,d,contact,x,.046,z);patch.rotation.x=-Math.PI/2;patch.receiveShadow=false;
+}
+box(g,.15,.16,5.4,0x503225,.2,6.08,-2.53,.045);
+box(g,5.36,.16,.15,0x503225,-2.45,6.08,.1,.045);
+for(const [x,y] of [[-3.6,4.32],[-2.96,3.78],[-2.3,4.55]]){
+ box(g,.12,.12,2.44,brass,x,6,-3.83);
+ cyl(g,.018,.018,6-y,brass,x,(6+y)/2,-2.64);
+ cyl(g,.11,.11,.23,brass,x,y+.26,-2.64);
+ mesh(g,new THREE.SphereGeometry(.265,24,16),bulb,x,y,-2.64).castShadow=false;
+ glows.push(glow(g,0xffbf75,1.5,x,y,-2.64));
+}
 /* ceiling fan */
-cyl(g,.05,.05,1,dark,.2,6.15,.1);const fan=new THREE.Group();fan.position.set(.2,5.55,.1);g.add(fan);
+cyl(g,.05,.05,.5,dark,.2,5.85,.1);const fan=new THREE.Group();fan.position.set(.2,5.55,.1);g.add(fan);
 const hubm=[cyl(fan,.34,.42,.3,brass,0,0,0),mesh(fan,new THREE.SphereGeometry(.24,24,12),brass,0,-.14,0)];
 const blade=new THREE.Shape();blade.moveTo(.45,-.09);blade.bezierCurveTo(1,-.3,1.8,-.34,2.05,-.14);blade.quadraticCurveTo(2.15,.02,2.02,.18);blade.bezierCurveTo(1.6,.3,1,.2,.45,.09);
 const bladeGeo=new THREE.ExtrudeGeometry(blade,{depth:.035,bevelEnabled:true,bevelSize:.02,bevelThickness:.015,curveSegments:24});bladeGeo.rotateX(Math.PI/2);
@@ -329,18 +603,21 @@ const N=170,pos=new Float32Array(N*3),sd=Array.from({length:N},()=>[rnd()*2.2-1.
 const air=new THREE.Points(ag,new THREE.PointsMaterial({color:0x9fdcff,size:.12,map:glowTex,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));air.frustumCulled=false;acg.add(air);
 /* the controller on the wall */
 const ctl=mat(0x1b5a46,{emissive:0x35ffb0,emissiveIntensity:0});
-box(g,.16,.8,.6,0xf0ebe2,-4.92,2.2,3.35,.06);box(g,.04,.09,.09,ctl,-4.83,2.42,3.5,.02);box(g,.03,.3,.36,0x2463b8,-4.83,2.08,3.35,.02);
-
 /* journey: phone to router to ESP32 to fan */
 box(g,.3,.05,.55,dark,.95,.87,-.15,.02);box(g,.75,.13,.45,dark,-.9,1.02,-4.3,.05);[-.2,.2].forEach(x=>cyl(g,.022,.022,.45,dark,-.9+x,1.28,-4.45));
-const stops=[[.95,.95,-.15],[.6,2.6,-1],[-.9,1.3,-4.3],[-4.7,2.45,3.3],[-4.3,4.9,2],[.2,5.5,.1]].map(a=>new THREE.Vector3(...a));
+const stops=[[.95,.95,-.15],[.6,2.6,-1],[-.9,1.3,-4.3],[-4.44,3.36,3.85],[-4.3,4.9,2],[.2,5.5,.1]].map(a=>new THREE.Vector3(...a));
 const path=new THREE.CatmullRomCurve3(stops,false,'centripetal');
 const trailGeo=new THREE.TubeGeometry(path,300,.028,8),trail=mesh(g,trailGeo,new THREE.MeshBasicMaterial({color:0xffdca8,transparent:true,opacity:0,depthWrite:false}),0,0,0);trail.castShadow=trail.receiveShadow=false;
 const dot=glow(g,0xffc36b,1.5,0,0,0),core=glow(g,0xffffff,.45,0,0,0);dot.material.depthTest=core.material.depthTest=false;
 
 /* controller board for the hardware section */
-const board=new THREE.Group();board.visible=false;scene.add(board);
-const bk=new THREE.DirectionalLight(0xffe2bd,1.6);bk.position.set(6,10,7);board.add(bk);
+// The hardware is mounted in room coordinates. Local +Y points out from the wall.
+const canvas=$('#gl'),board=new THREE.Group();
+board.position.set(-4.94,3.36,3.85);
+board.scale.setScalar(.22);
+board.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(
+  new THREE.Vector3(0,0,-1),new THREE.Vector3(1,0,0),new THREE.Vector3(0,-1,0)));
+scene.add(board);
 const [base,relays,esp,lid]=[0,1,2,3].map(()=>{const q=new THREE.Group();board.add(q);return q});
 box(base,6.4,.5,4.4,0x2b2521,0,0,0,.24);[[-2.8,-1.8],[2.8,-1.8],[-2.8,1.8],[2.8,1.8]].forEach(([x,z])=>cyl(base,.14,.14,.4,brass,x,.35,z));
 box(relays,5.8,.14,3.8,0x17503f,0,0,0,.05);
@@ -351,8 +628,28 @@ for(let k=0;k<5;k++)box(esp,1.3-(k%2)*.3,.02,.07,brass,1.75,.07,-1.55+k*.1,0);
 for(let k=0;k<12;k++)[.92,2.58].forEach(x=>box(esp,.09,.4,.09,brass,x,-.1,-1.35+k*.23,0));
 box(esp,.6,.25,.45,mat(0xaeb4ba,{metalness:.9,roughness:.3,envMapIntensity:3}),1.75,.17,1.2);
 cyl(esp,.14,.14,.3,mat(0x66202a,{emissive:0xff3b30,emissiveIntensity:.6}),2.9,.2,-1.1);
-box(lid,6.4,.55,4.4,new THREE.MeshPhysicalMaterial({color:0xf2e9da,transparent:true,opacity:.38,roughness:.2}),0,0,0,.26).castShadow=false;
-for(let k=0;k<7;k++)box(lid,.14,.02,2.2,0x3a332e,-1.5+k*.5,.29,0,.01);
+const shell=mat(0xefe6d0,{roughness:.45}),lip=mat(0x44413e);
+const hinge=new THREE.Group();
+board.add(hinge);hinge.position.set(0,1.64,-2.23);
+hinge.add(lid);lid.position.set(0,0,2.23);
+box(lid,6.55,.32,4.5,shell,0,0,0,.15);
+box(lid,6.03,.08,4.04,lip,0,-.17,0,.04);
+box(lid,5.76,.08,3.78,shell,0,-.21,0,.04);
+for(const x of [-3.12,3.12])box(base,.17,1.25,4.3,shell,x,.85,0,.07);
+for(const z of [-2.1,2.1])box(base,6.28,1.25,.17,shell,0,.85,z,.07);
+for(const x of [-2.3,2.3]){
+ const pin=cyl(base,.15,.15,1.06,brass,x,1.64,-2.23);
+ pin.rotation.z=Math.PI/2;
+}
+for(let i=0;i<8;i++)box(lid,.12,.035,1.14,lip,-2.47+i*.29,.163,.86,.016);
+box(lid,1.5,.045,.45,lip,1.87,.16,-1.36,.02);
+box(lid,1.14,.05,.115,ctl,1.87,.19,-1.36,.022);
+for(const x of [-2.78,2.78])for(const z of [-1.72,1.72]){
+ cyl(lid,.085,.085,.045,brass,x,.16,z,16);
+ box(lid,.11,.01,.02,lip,x,.185,z,.004);
+}
+const closeLight=new THREE.PointLight(0xffe8ce,0,4);
+closeLight.position.set(-3.55,4.85,4.25);scene.add(closeLight);
 const tags=[['Base',base,[-3.2,0,2.2]],['Rated relays',relays,[-2.4,1,-.4]],['ESP32 and IR LED',esp,[2.7,.5,-.6]],['Enclosure lid',lid,[2.8,.3,1.6]]].map(([t,q,p])=>{const el=document.createElement('span');el.textContent=t;$('#labels').append(el);return{el,w:0,g:q,p:new THREE.Vector3(...p)}});
 
 /* merge everything that never moves, so each frame has far fewer draw calls */
@@ -364,57 +661,280 @@ function merge(root,moving){root.updateMatrixWorld(true);const inv=root.matrixWo
     if(!geo)return;const m=new THREE.Mesh(geo,list[0].material);m.castShadow=list[0].castShadow;m.receiveShadow=list[0].receiveShadow;root.add(m);list.forEach(o=>o.removeFromParent())})}
 merge(g,[fan,flap,trail,blur]);[base,relays,esp,lid].forEach(q=>merge(q,[]));
 
+// Keep the mounted base in the room shadow map. The hinge and PCBs move
+// independently, without forcing a new room and point-light shadow pass.
+for(const part of [lid,relays,esp])part.traverse(o=>{if(o.isMesh)o.castShadow=false});
 /* camera and scroll, everything eased from one smoothed value */
 const V=(x,y,z,w,h,az,el)=>({t:new THREE.Vector3(x,y,z),w,h,az,el});
-const views={hero:V(0,2.6,0,15.2,11.4,.72,.46),journey:V(0,2.7,0,16.2,11.8,.95,.5),living:V(0,2.6,0,14.6,11,.6,.44),board:V(0,0,0,8,7,.6,.55)};
-const cur={t:views.hero.t.clone(),w:17,h:12,az:1.05,el:.55};
+const views={hero:V(0,2.6,0,15.2,11.4,.68,.29),journey:V(0,2.7,0,16.2,11.8,.95,.5),living:V(0,2.6,0,14.6,11,1.12,.58),};
+let angleIndex=0;
+const angles=[[.68,.29],[1.14,.38],[.78,.96],[.24,.4]];
+$$('.angles button').forEach((button,i)=>button.onclick=()=>{
+ angleIndex=(angleIndex+(i?1:-1)+angles.length)%angles.length;
+ [views.hero.az,views.hero.el]=angles[angleIndex];
+});
+const cur={t:views.hero.t.clone(),w:17,h:12,az:.45,el:.36};
 let W,H,sections=$$('section[data-bg]'),tops=[];
-const measure=()=>{tops=sections.map(e=>[e.offsetTop,e.offsetHeight])};
-const resize=()=>{W=innerWidth;H=innerHeight;renderer.setSize(W,H,false);camera.aspect=W/H;measure()};addEventListener('resize',resize);resize();new ResizeObserver(measure).observe(document.body);
+const heroPanel=$('#hero'),journeyPanel=$('#journey .copy'),wordmark=$('#word');
+const journeyIndex=sections.findIndex(e=>e.id==='journey');
+const mix=(a,b,p)=>a+(b-a)*p;
+function ramp(a,b,value){
+ const u=Math.max(0,Math.min(1,(value-a)/(b-a)));
+ return u*u*(3-2*u);
+}
+let previousProgress=-1,finalFrame=false;
+const measure=()=>{
+ previousProgress=-1;finalFrame=false;
+ tops=sections.map(e=>[e.offsetTop,e.offsetHeight])};
+const resize=()=>{
+ W=document.documentElement.clientWidth;H=innerHeight;
+ renderer.setSize(W,H,false);camera.aspect=W/H;
+ for(const tag of tags)tag.w=0;
+ measure();
+};
+resize();
 let px=0,py=0,sx=0,sy=0;addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){px=e.clientX/W-.5;py=e.clientY/H-.5}},{passive:true});
+const outline=[];
+for(const x of [-5.4,5.4])for(const z of [-5.4,5.4]){
+ outline.push(new THREE.Vector3(x,-.8,z));
+ if(x<0||z<0)outline.push(new THREE.Vector3(x,6.3,z));
+}
+outline.push(new THREE.Vector3(.2,6.7,.1));
+const projected=new THREE.Vector3();
+function frameRoom(cx,cy,width,height){
+ camera.clearViewOffset();camera.zoom=1;camera.updateProjectionMatrix();camera.updateMatrixWorld();
+ let left=Infinity,right=-Infinity,bottom=Infinity,top=-Infinity;
+ for(const point of outline){
+  const {x,y}=projected.copy(point).project(camera);
+  left=Math.min(left,x);right=Math.max(right,x);bottom=Math.min(bottom,y);top=Math.max(top,y);
+ }
+ const scale=Math.min(2*width/(right-left),2*height/(top-bottom));
+ camera.zoom=scale;
+ camera.setViewOffset(W,H,W*(.5-cx+scale*(left+right)/4),H*(.5-cy-scale*(top+bottom)/4),W,H);
+}
+const controllerPoint=board.position.clone().add(new THREE.Vector3(.27,0,0));
+const focusTarget=new THREE.Vector3();
+const panels=sections.map(section=>section.querySelector('.copy,.wrap'));
+const colors=sections.map(section=>section.dataset.bg.match(/[a-f0-9]{2}/ig).map(hex=>parseInt(hex,16)));
+const [livingIndex,boardIndex,circuitIndex,dashIndex]=['[data-view="living"]','#hardware','.solid','#dash'].map(selector=>sections.indexOf($(selector)));
+const header=$('header');
+let resting=false,navOnCream=null;
+function syncLowerPage(){
+ const y=scrollY;
+ const dark=y+38>=tops[circuitIndex][0]&&y+38<tops[dashIndex][0];
+ header.toggleAttribute('data-lower',y+38>=tops[circuitIndex][0]);
+ if(dark!==navOnCream){
+   navOnCream=dark;
+   header.style.setProperty('--nav-bg',dark?'#f2e9da':'#120e0c');
+   header.style.setProperty('--nav-color',dark?'#241b17':'#f2e9da');
+ }
+ if(resting&&y<tops[circuitIndex][0]-.22*H){
+   resting=false;
+   scrollStage=visualY=y;
+   clock.getDelta();
+   wake();
+ }
+}
+const sectionMix=(index,y)=>Math.max(0,Math.min(1,(y-tops[index][0]+H)/H));
+// Filter wheel impulses without intercepting native scrolling or keyboard input.
+let scrollStage=scrollY,visualY=scrollY;
+const touchScroll=matchMedia('(pointer: coarse)');
+const stickyShift=(position,start,height)=>Math.min(0,position-start)+Math.max(0,position-start-height+H);
+function trackScroll(dt,rm){
+ const target=scrollY;
+ if(rm||touchScroll.matches||Math.abs(target-visualY)>2.5*H){
+   scrollStage=visualY=target;
+ }else{
+   const rate=mix(16,31,ramp(tops[boardIndex][0]-H,tops[boardIndex][0],target))*dt,decay=Math.exp(-rate);
+   visualY=target+((visualY-target)+(scrollStage-target)*rate)*decay;
+   scrollStage=target+(scrollStage-target)*decay;
+   if(Math.abs(target-visualY)<.08&&Math.abs(target-scrollStage)<.08)visualY=scrollStage=target;
+ }
+ return visualY;
+}
+function panelMotion(index,y,arrival,departure,rm){
+ const panel=panels[index];
+ const [start,height]=tops[index];
+ const a=ramp(index===boardIndex?.67:.28,index===boardIndex?1:.91,arrival)*(1-ramp(.04,index===boardIndex?.42:.61,departure));
+ panel.style.opacity=a;
+ const pinned=index===journeyIndex||index===boardIndex;
+ const offset=position=>pinned?stickyShift(position,start,height):position-start;
+ const shift=Math.min(0,y-start)+Math.max(0,y-start-height+H);
+ const correction=index===boardIndex&&departure>0?0:offset(scrollY)-offset(y);
+ panel.style.translate=rm?'none':'0 '+(correction+.84*Math.max(-H,Math.min(H,shift)))+'px';
+ panel.style.pointerEvents=a<.15?'none':'';
+}
+function paintBackground(i,p){
+ const a=colors[i-1],b=colors[i];
+ const next='rgb('+a.map((c,k)=>Math.round(mix(c,b[k],p))).join(',')+')';
+ if(next!==bg){bg=next;document.body.style.backgroundColor=next}
+}
+// A single pending frame is enough. Keep drawing only while something moves.
+let pending=0,activeUntil=0;
+function requestFrame(){
+ if(!pending&&!document.hidden&&!resting)pending=requestAnimationFrame(tick);
+}
+function wake(){
+ activeUntil=performance.now()+1450;
+ requestFrame();
+}
+function tick(now){
+ pending=0;
+ loop();
+ const devices=state[0];
+ const animated=!still.matches&&!finalFrame&&(devices.fan||devices.ac||(visualY>=tops[journeyIndex][0]&&visualY<tops[livingIndex][0]));
+ if(now<activeUntil||animated||Math.abs(scrollY-visualY)>.1)requestFrame();
+}
 const clock=new THREE.Clock(),q=new THREE.Vector3(),bar=$('#bar b');
-const level={light:0,fan:0,ac:0};let spin=0,P=0,jf=0,bg='',avg=.016,since=0,frames=0,shadowKey='',fade='';
+const level={light:0,fan:0,ac:0};let spin=0,P=0,jf=0,bg='',avg=.016,since=0,frames=0,shadowKey='';
 function loop(){
   const raw=clock.getDelta(),dt=Math.min(raw,.05),t=clock.elapsedTime,rm=still.matches;
   const ease=r=>rm?1:1-Math.exp(-dt*r);
-  const y=scrollY,mid=y+H*.5;let i=tops.findIndex(([a,h])=>a<=mid&&a+h>mid);if(i<0)i=0;const s=sections[i],name=s.dataset.view;
-  if(s.dataset.bg!==bg){bg=s.dataset.bg;document.body.style.backgroundColor=bg}
-  const j=tops[sections.findIndex(e=>e.id==='journey')];
-  const target=Math.min(1,Math.max(0,(y-j[0])/(j[1]-H)));jf+=(target-jf)*ease(6);
-  if(name==='journey'){const u=jf*5;setStep(Math.min(5,Math.round(u)));bar.style.transform=`scaleX(${jf})`}
-  const f=(name?1:0)+','+Math.max(0,1-y/(H*.6)).toFixed(2);if(f!==fade){fade=f;const [a,b]=f.split(',');$('#gl').style.opacity=a;$('#word').style.opacity=b;$('#word').hidden=b==='0.00'}
-  g.visible=name!=='board';board.visible=name==='board';
-  const v=views[name||'living'],k=ease(3);
-  let az=v.az,w=v.w,h=v.h;
-  if(name==='journey'){az+=-.45*jf;w-=1.6*Math.sin(jf*Math.PI);h-=1.1*Math.sin(jf*Math.PI)}
-  cur.t.lerp(v.t,k);cur.w+=(w-cur.w)*k;cur.h+=(h-cur.h)*k;cur.az+=(az-cur.az)*k;cur.el+=(v.el-cur.el)*k;
+  const y=trackScroll(dt,rm),j=tops[journeyIndex];
+  const living=sectionMix(livingIndex,y),hardware=sectionMix(boardIndex,y);
+  const circuit=sectionMix(circuitIndex,scrollY);
+  const roomExit=ramp(.12,.65,hardware);
+  const hardwareFade=1-ramp(.02,.78,circuit);
+  const roomAlpha=hardwareFade;
+  const boardAlpha=ramp(.5,1,hardware)*hardwareFade;
+  const b=tops[boardIndex];
+  P=Math.min(1,Math.max(0,(y-b[0])/(b[1]-H)));
+  const approach=ramp(.02,1,hardware);
+  const open=ramp(.015,.52,P);
+  const spread=ramp(.32,.89,P);
+  panels[boardIndex].parentElement.style.setProperty('--close-up',boardAlpha);
+  hinge.rotation.x=-open*2.29;
+  relays.position.y=.4+spread*1.64;
+  esp.position.y=.56+spread*2.87;
+  closeLight.intensity=approach*3.1;
+  const livingBlend=ramp(0,1,living);
+  const bgIndex=hardware>0?boardIndex:livingIndex;
+  paintBackground(bgIndex,ramp(0,1,sectionMix(bgIndex,y)));
+  panelMotion(livingIndex,y,living,hardware,rm);
+  panelMotion(boardIndex,y,hardware,circuit,rm);
+  if(circuit>=.78){
+    canvas.style.opacity=0;
+    for(const o of tags)o.el.style.opacity=0;
+    resting=true;
+    finalFrame=false;
+    return;
+  }
+  const progress=Math.min(1,Math.max(0,y/j[0]));
+  const blend=ramp(.04,.96,progress);
+  if(progress!==previousProgress||progress<1){
+    previousProgress=progress;
+    const out=ramp(0,.32,progress),enter=ramp(.46,.97,progress);
+    heroPanel.style.opacity=1-out;
+    heroPanel.style.translate=rm?'none':'0 '+(scrollY-y+Math.min(progress,.32)*j[0]-out*32)+'px';
+    heroPanel.style.pointerEvents=out===1?'none':'';
+    journeyPanel.style.opacity=enter;
+    journeyPanel.style.translate=rm?'none':'0 '+(Math.min(scrollY-j[0],0)+(1-enter)*36)+'px';
+    wordmark.style.opacity=1-ramp(.02,.94,progress);
+    wordmark.hidden=progress>=.94;
+  }
+  if(progress===1)panelMotion(journeyIndex,y,1,living,rm);
+  const target=Math.min(1,Math.max(0,(y-j[0])/(j[1]-H)));jf=target;
+  if(progress>.5&&living<1){const u=jf*5;setStep(Math.min(5,Math.round(u)));bar.style.transform=`scaleX(${jf})`}
+  const k=mix(ease(9),1,ramp(0,.32,progress)),from=views.hero,to=views.journey,room=views.living;
+  const pulse=Math.sin(jf*Math.PI);
+  const travel=(a,b,c)=>mix(mix(a,b,blend),c,livingBlend);
+  cur.t.lerp(q.copy(from.t).lerp(to.t,blend).lerp(room.t,livingBlend),k);
+  cur.w+=(travel(from.w,to.w-1.6*pulse,room.w)-cur.w)*k;
+  cur.h+=(travel(from.h,to.h-1.1*pulse,room.h)-cur.h)*k;
+  cur.az+=(travel(from.az,to.az-.45*jf,room.az)-cur.az)*k;
+  cur.el+=(travel(from.el,to.el,room.el)-cur.el)*k;
   sx+=((rm?0:px)-sx)*ease(4);sy+=((rm?0:py)-sy)*ease(4);
-  const narrow=W<820,tan=Math.tan(camera.fov*Math.PI/360),aw=narrow?1.02:.62,ah=narrow?(name==='journey'?.4:.46):.86;
-  const d=Math.max(cur.w/(2*tan*camera.aspect*aw),cur.h/(2*tan*ah)),a2=cur.az+sx*.22,e2=cur.el+sy*.1;
-  camera.position.set(Math.sin(a2)*Math.cos(e2),Math.sin(e2),Math.cos(a2)*Math.cos(e2)).multiplyScalar(d).add(cur.t);camera.lookAt(cur.t);
-  camera.setViewOffset(W,H,narrow?0:-W*(name==='hero'?.2:.18),narrow?H*(name==='hero'?.2:.23):-H*.02,W,H);
+  const narrow=W<820&&H>490,tan=Math.tan(camera.fov*Math.PI/360);
+  const aw=narrow?1.02:.62,ah=narrow?travel(.46,.4,.46):.84;
+  function aim(target,d,az,el){
+    camera.position.set(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).multiplyScalar(d).add(target);
+    camera.lookAt(target);
+  }
+  if(roomAlpha>0){
+    const d=Math.max(cur.w/(2*tan*camera.aspect*aw),cur.h/(2*tan*ah));
+    aim(cur.t,d,cur.az+sx*.22,cur.el+sy*.1);
+    const stacked=W<900&&H>490;
+    const top=stacked?Math.min(H*.25,W*.48):H*.195;
+    const end=stacked?Math.max(580,H)-244:H-(H<=490?70:114);
+    const cx=mix(.5,narrow?.5:.7,blend),cy=mix((top+end)/(2*H),narrow?.29:.51,blend);
+    frameRoom(cx,cy,mix(stacked?.88:.53,narrow?.94:.565,blend),
+      mix(Math.max(.24,(end-top)/H),narrow?mix(.36,.42,livingBlend):Math.min(.8,1-140/H),blend));
+    if(approach>0){
+      // Log-distance travel maintains a continuous apparent magnification.
+      const {offsetX,offsetY}=camera.view;
+      const startZoom=camera.zoom;
+      const pan=ramp(0,.76,hardware);
+      focusTarget.copy(cur.t).lerp(controllerPoint,pan);
+      focusTarget.x+=spread*.28;
+      focusTarget.y+=open*.23;
+      const fit=Math.max((2.05+spread*.38)/(camera.aspect*(narrow?.87:.52)),(1.45+.82*open)/(narrow?.44:.70));
+      const endDistance=fit/(2*tan);
+      const closeAz=1.38-.37*spread+sx*.09*(1-spread);
+      const closeEl=.08+.14*spread+sy*.06*(1-spread);
+      aim(focusTarget,d*Math.pow(endDistance/d,approach),
+        mix(cur.az+sx*.22,closeAz,approach),mix(cur.el+sy*.1,closeEl,approach));
+      camera.zoom=mix(startZoom,1,approach);
+      camera.setViewOffset(W,H,mix(offsetX,narrow?0:-W*.18,approach),
+        mix(offsetY,narrow?H*.17:-H*.035,approach),W,H);
+    }
+  }
+
   const st=state[0];for(const p in level){level[p]+=((st[p]?1:0)-level[p])*ease(p==='light'?5:1.8);if(Math.abs(level[p]-(st[p]?1:0))<.002)level[p]=st[p]?1:0}
   const L=level.light;lights.forEach(l=>l.intensity=l.userData.p*L);fill.intensity=14*L;glows.forEach(o=>o.material.opacity=.7*L);shade.emissiveIntensity=.9*L;bulb.emissiveIntensity=3*L;cove.emissiveIntensity=2.2*L;tvMat.emissiveIntensity=.35*L;
   spin+=level.fan*dt*(rm?0:9);fan.rotation.y=spin;blur.material.opacity=rm?0:.16*level.fan**3;
   const A=level.ac;flap.rotation.x=A*.8;led.emissiveIntensity=3*A;air.material.opacity=.85*A;
   if(A>0){sd.forEach((r,n)=>{const f=rm?r[1]:(r[1]+t*.22)%1;pos[n*3]=r[0]*(1+f*.7);pos[n*3+1]=-.45-f*f*2.6+Math.sin(t*2.5+n)*.07;pos[n*3+2]=.3+f*3.4+r[2]*.4});ag.attributes.position.needsUpdate=true}
-  const on=name==='journey';trail.material.opacity+=((on?.6:0)-trail.material.opacity)*ease(5);
-  trail.visible=trail.material.opacity>.01;dot.visible=core.visible=on;ctl.emissiveIntensity=on&&jf>.5&&jf<.85?1.6:0;
-  if(on){const u=Math.min(.999,jf);dot.position.copy(path.getPoint(u));core.position.copy(dot.position);dot.material.opacity=.95;core.material.opacity=1;dot.scale.setScalar(1.4+(rm?0:Math.sin(t*5)*.18));
+  const on=progress>.75&&living<.65;trail.material.opacity+=((on?.6:0)-trail.material.opacity)*ease(5);
+  trail.visible=trail.material.opacity>.01&&living<.65;dot.visible=core.visible=on;ctl.emissiveIntensity=on&&jf>.5&&jf<.85?1.6:2*roomExit;
+  if(on){const u=Math.min(.999,jf);dot.position.copy(path.getPoint(u));core.position.copy(dot.position);const reveal=ramp(.76,1,progress)*(1-ramp(0,.65,living));dot.material.opacity=.95*reveal;core.material.opacity=reveal;dot.scale.setScalar(1.4+(rm?0:Math.sin(t*5)*.18));
     trailGeo.setDrawRange(0,Math.floor(u*300)*48)}
-  if(board.visible){const b=tops[i],prog=Math.min(1,Math.max(0,(y-b[0])/(b[1]-H)));P+=(prog-P)*ease(6);
-    const e=rm?1:Math.min(1,P*1.35),m=e*e*(3-2*e);base.position.y=-1.7*m;relays.position.y=.4-.5*m;esp.position.y=.57+.8*m;lid.position.y=.9+2.4*m;board.rotation.y=P*.9-.3;
-    board.updateMatrixWorld();camera.updateMatrixWorld();
-    tags.forEach(o=>{o.el.style.opacity=m>.45?1:0;q.copy(o.p);o.g.localToWorld(q).project(camera);o.el.style.transform=`translate(${Math.min(W-(o.w||(o.w=o.el.offsetWidth))-8,Math.max(8,(q.x+1)/2*W))}px,${(1-q.y)/2*H}px)`})}
+  canvas.style.opacity=roomAlpha;
+  const settled=spread===1&&level.light===Number(st.light)&&level.ac===Number(st.ac)&&!st.ac&&level.fan===Number(st.fan);
+  if(roomAlpha>0&&(!settled||!finalFrame)){
+    const key='room'+(L>0);
+    if(key!==shadowKey||frames<3){shadowKey=key;renderer.shadowMap.needsUpdate=true}
+    renderer.render(scene,camera);
+    finalFrame=settled;
+  }
+  const labelAlpha=boardAlpha*(1-ramp(0,.32,circuit));
+  if(labelAlpha>0 && open>0){
+    // The last frame can be reused. Keep projection matrices current for labels.
+    camera.updateMatrixWorld();
+    const placed=[];
+    // Anchor each pair on opposite sides and keep a gap as the board turns.
+    for(const o of tags){
+      o.el.style.opacity=(o.g===lid?ramp(.58,1,open):ramp(.16,.72,spread))*labelAlpha;
+      q.copy(o.p);o.g.localToWorld(q).project(camera);
+      const w=o.w||(o.w=o.el.offsetWidth),left=o.g===base||o.g===relays;
+      const x=Math.max(8,Math.min(W-w-8,(q.x+1)*W/2-(left?w:0)));
+      let top=Math.max(62,(1-q.y)*H/2-(o.g===lid?39:0));
+      for(const other of placed){
+        if(x<other.x+other.w+6 && other.x<x+w+6 && Math.abs(top-other.top)<38){
+          top=other.top+(o.g===lid||o.g===relays?-38:38);
+        }
+      }
+      top=Math.max(58,Math.min(H-40,top));
+      placed.push({x,w,top});
+      o.el.style.transform=`translate(${x}px,${top}px)`;
+    }
+  }
   else tags.forEach(o=>o.el.style.opacity=0);
-  /* shadows only redraw when something that casts them changes */
-  const key=(board.visible?'b'+P.toFixed(3):'r')+(L>0?1:0);if(key!==shadowKey||frames<3){shadowKey=key;renderer.shadowMap.needsUpdate=true}
   /* lower resolution while the device cannot keep up */
   frames++;since++;if(raw<.2)avg+=(raw-avg)*.05;
-  if(since>90&&avg>.024&&ratio>.8){ratio=Math.max(.8,ratio-.25);since=0;renderer.setPixelRatio(ratio);renderer.setSize(W,H,false)}
-  if(name)renderer.render(scene,camera);
+  if(since>90&&avg>.024&&ratio>.8&&visualY===scrollY&&!settled){ratio=Math.max(.8,ratio-.25);since=0;renderer.setPixelRatio(ratio);renderer.setSize(W,H,false)}
+
 }
-renderer.setAnimationLoop(loop);
+document.body.classList.add('motion-ready');
+onChange=wake;
+addEventListener('scroll',()=>{syncLowerPage();if(!resting)wake()},{passive:true});
+addEventListener('resize',()=>{resize();syncLowerPage();wake()});
+new ResizeObserver(()=>{measure();syncLowerPage();wake()}).observe(document.body);
+addEventListener('pointermove',event=>{if(event.pointerType==='mouse'&&!resting&&!finalFrame)wake()},{passive:true});
+$('.angles').addEventListener('click',wake);
+still.addEventListener('change',wake);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
+syncLowerPage();
+wake();
 }catch(err){console.error(err);$('#gl').hidden=true;$('#reply').textContent='3D could not load here. The switches still work.'}
 </script>
 </body>
